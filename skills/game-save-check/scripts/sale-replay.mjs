@@ -1,5 +1,5 @@
 // Synthetic demonstration. It never imports a game or connects to a service.
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -56,7 +56,8 @@ export function simulate({ stock, owners, coins, first, delivery }, fault = fals
   return { events, reads, expected, mismatches };
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const entry = process.argv[1];
+if (entry && entry !== '-' && existsSync(entry) && realpathSync(entry) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   if (args.length > 1 || (args.length && args[0] !== '--fault')) throw new Error('Usage: node sale-replay.mjs [--fault]');
   let checked = 0, failed = 0;

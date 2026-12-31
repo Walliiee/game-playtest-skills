@@ -1,4 +1,4 @@
-import { readFileSync, realpathSync } from 'node:fs';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export function frameGaps(timestamps, budgetMs) {
@@ -25,7 +25,8 @@ export function frameGaps(timestamps, budgetMs) {
   };
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const entry = process.argv[1];
+if (entry && entry !== '-' && existsSync(entry) && realpathSync(entry) === fileURLToPath(import.meta.url)) {
   const [, , path, budget] = process.argv;
   if (!path) throw new Error('Supply a JSON file of frame timestamps or --demo, optionally followed by a budget in ms');
   const times = path === '--demo' ? [0, 16, 32, 48, 112, 128, 144] : JSON.parse(readFileSync(path, 'utf8'));

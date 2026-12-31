@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
@@ -14,7 +15,7 @@ test('the manifest, folders and README agree on all standalone skills', () => {
   assert.deepEqual(readdirSync(resolve(root, 'skills')).sort(), expected);
   for (const name of expected) {
     const path = 'skills/' + name + '/SKILL.md';
-    const match = read(path).match(/^---\nname: "([a-z0-9-]+)"\ndescription: "([^"\n]+)"\n---\n/);
+    const match = read(path).replaceAll('\r\n', '\n').match(/^---\nname: "([a-z0-9-]+)"\ndescription: "([^"\n]+)"\n---\n/);
     assert.ok(match, path);
     assert.equal(match[1], name);
     assert.ok(match[2].length <= 1024);
@@ -58,4 +59,16 @@ test('both plugins install from the same local marketplace root', () => {
     assert.equal(plugin.name, codex.name);
     assert.equal(platform === 'codex' ? plugin.source.path : plugin.source, './');
   }
+});
+
+test('both CLI helpers can be imported from stdin without running a demo', () => {
+  const output = execFileSync(process.execPath, ['--input-type=module', '-'], {
+    cwd: root,
+    encoding: 'utf8',
+    input: `
+      import './skills/game-performance/scripts/frame-gaps.mjs';
+      import './skills/game-save-check/scripts/sale-replay.mjs';
+    `,
+  });
+  assert.equal(output, '');
 });
