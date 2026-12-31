@@ -1,0 +1,101 @@
+# Game Playtest Skills
+
+Six agent skills for finding the gap between what a game records and what a player experiences.
+
+Suppose a ladder test passes. The player starts in the water and ends on the pier. But the visible character stays near the water until the last frame, then jumps onto the deck. A better check follows the head and the controller during the climb. That's the kind of investigation these skills teach.
+
+The guides work with any engine. Each folder is self-contained. Optional tools use JavaScript, and some browser examples use Playwright. No account, game assets or external service is required to try the examples.
+
+## Pick a starting point
+
+| When you notice this | Start with | What you get |
+| --- | --- | --- |
+| Someone gets stuck in the first few minutes | [First play](skills/game-first-play/SKILL.md) | A silent, no-reading pass, recovery checks and a voluntary child observation guide |
+| A menu steals a click, movement sticks or the camera drifts | [Controls and camera](skills/game-controls-camera/SKILL.md) | A replay that separates input ownership, focus, camera behaviour and framing |
+| A tool floats, a foot slides or a character jumps | [3D quality](skills/game-3d-quality/SKILL.md) | Contact checks, nine action guides and an offline frame viewer |
+| An interaction stalls or rejoining grows memory | [Performance](skills/game-performance/SKILL.md) | A matched experiment, frame interval summary and a silent browser audio control |
+| A reward disappears or pays twice | [Save integrity](skills/game-save-check/SKILL.md) | A local two-device experiment with 21 replay cases and an intentional fault |
+| A fix keeps coming up, in any project | [Improve workflows](skills/improve-workflows/SKILL.md) | A way to choose between a test, a template, an existing skill or a new one |
+
+## Install
+
+Choose one method per agent. Review the files first. Install in a scratch project if you already have skills with the same names.
+
+### Skills CLI
+
+From the target project, install the collection with [Skills CLI](https://github.com/vercel-labs/skills). Choose the agents and skills you want in its prompts.
+
+```sh
+npx skills add Walliiee/game-playtest-skills
+```
+
+For just the first-play check in Codex, use the following command.
+
+```sh
+npx skills add Walliiee/game-playtest-skills --agent codex --skill game-first-play
+```
+
+A downloaded or cloned copy also works. Give the CLI the absolute path to the folder containing this README instead of the GitHub name.
+
+### Codex plugin
+
+For a Codex CLI with plugin support, add the marketplace and install the pack. In the first command you can also use an absolute path to a local copy.
+
+```sh
+codex plugin marketplace add Walliiee/game-playtest-skills
+codex plugin add game-playtest-skills@playtest-tools
+```
+
+### Claude Code plugin
+
+In Claude Code, use the marketplace commands.
+
+```text
+/plugin marketplace add Walliiee/game-playtest-skills
+/plugin install game-playtest-skills@playtest-tools
+```
+
+### Other agents and offline use
+
+Copy any complete folder inside [skills](skills) to the agent's skill directory. Keep its references and scripts beside `SKILL.md`. Common project directories are `.agents/skills/` and `.claude/skills/`. If your agent reads only Markdown, start it with the relevant `SKILL.md` and supply the linked files as needed.
+
+Start a fresh session. Ask the agent which skill it would use and what would count as a pass. Try this prompt.
+
+> Use game-first-play to try the first task without reading or sound. Use a disposable save. Report the first place the next action is unclear. Test a wrong turn and recovery. Tell me what you actually observed and what still needs human playtesting.
+
+## Try it without a game
+
+From a local copy of this repository, use Node.js 20 or newer. These examples use synthetic data and require no dependency installation.
+
+```sh
+node --test tests/*.test.mjs
+node skills/game-performance/scripts/frame-gaps.mjs --demo 16
+node skills/game-save-check/scripts/sale-replay.mjs
+node skills/game-save-check/scripts/sale-replay.mjs --fault
+```
+
+The timing example finds a 64 ms gap. The save example first passes 21 cases. The last command deliberately returns status 1 with seven failures. It shows what an accepted write looks like when a lost reply causes a second payment.
+
+For the frame viewer on macOS or Linux, run these commands and open the printed file in a browser.
+
+```sh
+work=$(mktemp -d)
+node skills/game-3d-quality/scripts/review.mjs skills/game-3d-quality/examples/scoop.json > "$work/review.html"
+echo "$work/review.html"
+```
+
+Pin the first frame and step through the next two. The sample contains points and rectangles. Use your own local frames to judge visibility.
+
+## Make the method stick
+
+A short rule for a project guide or personal agent instructions is often enough.
+
+> For substantial work, find existing checks first. Try the normal path and inspect what the recipient gets. After a fix, replay both the miss and a case that already worked. Keep recurring lessons in the smallest useful test, template or skill. Test transfer on a second example. Keep private details local and respect approval boundaries.
+
+See the [trial card](skills/improve-workflows/references/trial.md) for a document example and a game example. Installing a skill makes it available. A project rule tells agents when to reach for it.
+
+## Scope and contributing
+
+Use synthetic saves and authorized local fixtures. Automated checks cannot establish what children understand, enjoy or remember. Never commit real profiles, private recordings, children's information, screenshots from private games, traces or memory dumps. The offline viewer embeds any PNGs you supply. Treat its output as private too.
+
+See [how to contribute](CONTRIBUTING.md) and the [MIT license](LICENSE). References to third-party documentation remain under their respective terms.

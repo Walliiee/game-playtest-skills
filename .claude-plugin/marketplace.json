@@ -1,0 +1,11 @@
+{
+  "name": "playtest-tools",
+  "owner": { "name": "Walliiee" },
+  "plugins": [
+    {
+      "name": "game-playtest-skills",
+      "source": "./",
+      "description": "Portable checks for game development, playtesting and refining shared methods."
+    }
+  ]
+}

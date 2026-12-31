@@ -1,0 +1,21 @@
+{
+  "size": [400, 225],
+  "frames": [
+    {
+      "label": "Approach",
+      "ms": 304,
+      "points": { "hand": [170, 104], "blade": [216, 140], "soil": [231, 173] }
+    },
+    {
+      "label": "Contact",
+      "ms": 320,
+      "points": { "hand": [183, 132], "blade": [232, 171], "soil": [231, 173] },
+      "hud": { "caption": [152, 160, 176, 28] }
+    },
+    {
+      "label": "Lift",
+      "ms": 336,
+      "points": { "hand": [198, 120], "blade": [244, 154], "soil": [231, 173] }
+    }
+  ]
+}
