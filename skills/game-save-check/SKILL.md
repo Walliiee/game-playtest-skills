@@ -21,6 +21,10 @@ Pick a promise a player can verify. If two devices sell the same final shell at 
 - Vary one thing at a time. If the failure first occurred on visit four, reproduce the first three visits and their close and reload boundaries. Compare a clean profile with the same final balance to distinguish history from current stock. Try a different spend, purchase before reconnecting, replacement of the same kind or a partially completed save from the parent revision. Where timestamps matter, test an exact tie and a one-millisecond gap. Exercise both the old reader and writer. If receipts cannot establish order, record the ambiguity.
 - For a multiplayer claim, also exercise two independent browser contexts or processes using the real local UI and a simulated transport. Two tabs backed by one store only prove same-store behaviour.
 
+## Check a second transaction after an upgrade
+
+When the starting balance comes from an older save, use the [two-checkpoint shop trial](references/upgrade.md). Replace the old receipt with a new transaction, sync, reopen and spend on each device. Count the resulting items after another sync. A correct balance at the first checkpoint can hide a duplicate spend at the second.
+
 ## Calibrate the check
 
 Run the [offline model](scripts/sale-replay.mjs) with Node 20 or newer from this skill directory.
