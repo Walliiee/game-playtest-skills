@@ -1,0 +1,39 @@
+name: Test skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check examples, references and plugin metadata
+        run: node --test tests/*.test.mjs
+      - name: Verify the full pack and one standalone skill
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          trial=$(mktemp -d)
+          mkdir "$trial/pack" "$trial/single"
+          cd "$trial/pack"
+          npx --yes skills@1.13.1 add "$root" --agent codex claude-code cursor --skill '*' --copy -y --no-telemetry
+          diff -qr "$root/skills" .agents/skills
+          diff -qr "$root/skills" .claude/skills
+          cd "$trial/single"
+          npx --yes skills@1.13.1 add "$root" --agent codex --skill game-save-check --copy -y --no-telemetry
+          test "$(find .agents/skills -name SKILL.md | wc -l)" -eq 1
+          diff -qr "$root/skills/game-save-check" .agents/skills/game-save-check
