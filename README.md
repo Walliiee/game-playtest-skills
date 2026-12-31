@@ -37,6 +37,12 @@ npx skills add Walliiee/game-playtest-skills --agent codex --skill game-first-pl
 
 A downloaded or cloned copy also works. Give the CLI the absolute path to the folder containing this README instead of the GitHub name.
 
+To keep a project on a particular version, use a tagged URL. For example, this installs the first release.
+
+```sh
+npx skills add https://github.com/Walliiee/game-playtest-skills/tree/v1.0.0
+```
+
 ### Codex plugin
 
 For a Codex CLI with plugin support, add the marketplace and install the pack. In the first command you can also use an absolute path to a local copy.
@@ -85,6 +91,8 @@ echo "$work/review.html"
 ```
 
 Pin the first frame and step through the next two. The sample contains points and rectangles. Use your own local frames to judge visibility.
+
+For a save upgrade, [try a second purchase after syncing](skills/game-save-check/references/upgrade.md). The example shows how two devices can display the right balance but still let a player spend it twice.
 
 ## Make the method stick
 

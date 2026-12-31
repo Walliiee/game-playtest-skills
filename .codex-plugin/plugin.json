@@ -1,6 +1,6 @@
 {
   "name": "game-playtest-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Review first play, controls, 3D motion, performance and saves. Turn observed failures into repeatable checks.",
   "author": { "name": "Walliiee" },
   "license": "MIT",
