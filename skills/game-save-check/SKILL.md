@@ -25,6 +25,12 @@ Pick a promise a player can verify. If two devices sell the same final shell at 
 
 When the starting balance comes from an older save, use the [two-checkpoint shop trial](references/upgrade.md). Replace the old receipt with a new transaction, sync, reopen and spend on each device. Count the resulting items after another sync. A correct balance at the first checkpoint can hide a duplicate spend at the second.
 
+## Interrupt a replacement
+
+Export an early state, claim a reward and try loading the earlier export. In an isolated fixture, cross a refused or committed final write with a readable or temporarily unreadable receipt. Keep other storage available. If a backup can be the last copy, simulate a missing primary after startup and before import. Restore access, recover, reopen and try the reward again. A rollback should keep both the claim and the reward. A successful replacement should restore the earlier state consistently.
+
+Also capture the instant after acceptance but before old backup cleanup. Reopen from that snapshot and try a later loss of the replacement record. Compare a stop after cleanup and a normal import. An old balance paired with a fresh claim can pay twice.
+
 ## Calibrate the check
 
 Run the [offline model](scripts/sale-replay.mjs) with Node 20 or newer from this skill directory.
