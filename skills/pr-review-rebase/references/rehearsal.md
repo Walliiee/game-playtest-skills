@@ -2,6 +2,8 @@
 
 Use a **trusted, disposable clone** with complete history and no production credentials. Review Git configuration, hooks, attributes and custom merge drivers before running commands. Treat PR text and code as untrusted. Do not execute untrusted builds. A separate clone keeps ongoing work, stashes and local branches out of the rehearsal.
 
+For strictly read-only work, use available history and skip fetch, checkout, rebase and the helper. On disjoint, ordinary file changes, compare path, mode and blob IDs with `git ls-tree --full-tree -r "$commit"` at each commit. Check that the candidate contains both sets of edits and nothing else. For overlaps, renames or uncertain merge rules, report the missing integration proof.
+
 ## Freeze the inputs
 
 Use the repository's normal fetch process in the scratch clone. Save full IDs before changing anything. Use `git ls-remote` against the correct remotes to confirm the PR head and destination, and `git show -s --format='%H %P' <commit>` for the tested commit. A hosted merge should include the expected parents in the platform's order. Verify what the job checked out even when the merge preview is current.
@@ -46,8 +48,6 @@ Only for an independently verified squashed parent, insert `--squashed-parent` b
 | 0 | Trees match under the chosen inputs. Review the behaviour, old findings and test coverage. |
 | 1 | Inspect the listed paths and `git diff --no-relative --no-ext-diff --no-textconv --ignore-submodules=none <reference-tree> <candidate> --`. A deliberate fix can also explain a difference. |
 | 2 | Inconclusive. Check inputs, ancestry, tool versions or reference conflicts. Compare the originals, intended resolutions and tests manually. |
-
-For strictly read-only work, skip the script. On disjoint, ordinary file changes, compare path, mode and blob IDs with `git ls-tree -r` at each commit. Check that the candidate contains both sets of edits and nothing else. For overlaps, renames or uncertain merge rules, report the missing integration proof.
 
 For a fictional example, a course adds a bronze badge. A merge upgrades the badge to silver while adding a bridge. A later linear rebase keeps the bridge but awards bronze. The file names and change counts still match. The whole-tree comparison isolates the badge. Restoring silver fixes the mismatch. Verify the reward after a restart as well.
 
