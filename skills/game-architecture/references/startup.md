@@ -13,7 +13,7 @@ node scripts/trace-startup.mjs examples/manifest.json start.html assets/offers.c
 node scripts/trace-startup.mjs examples/manifest.json start.html assets/hud.css
 ```
 
-The first command reports a dynamic route and exits 0. Two optional panels can load the same helper. The second reports a static route and exits 1. The HUD is an intentional positive control. In a disposable copy add `"imports": ["offers"]` to the HUD object and rerun the offers command. A static route now wins, even with both dynamic routes still present.
+The first command reports a dynamic route and exits 0. Two optional panels can load the same helper. The script prints one example route. Seeing the shop in the path does not exclude a second route through the workshop. The second reports a static route and exits 1. The HUD is an intentional positive control. In a disposable copy add `"imports": ["offers"]` to the HUD object and rerun the offers command. A static route now wins, even with both dynamic routes still present.
 
 Use the [script](../scripts/trace-startup.mjs) on one complete manifest at a time. Pass the entry **key** and exact output **path** from that build. Identify a stylesheet by the view's selector in the emitted CSS. Check all matching files. Filenames can change when rebuilding. Exit 2 means missing or invalid input, a dangling reference, or no route from this entry. Treat these as inconclusive.
 
