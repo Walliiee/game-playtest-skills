@@ -1,6 +1,6 @@
 # Game Playtest Skills
 
-Six agent skills for finding the gap between what a game records and what a player experiences.
+Seven agent skills for finding the gap between what a game records and what a player experiences.
 
 Suppose a ladder test passes. The player starts in the water and ends on the pier. But the visible character stays near the water until the last frame, then jumps onto the deck. A better check follows the head and the controller during the climb. That's the kind of investigation these skills teach.
 
@@ -15,6 +15,7 @@ The guides work with any engine. Each folder is self-contained. Optional tools u
 | A tool floats, a foot slides or a character jumps | [3D quality](skills/game-3d-quality/SKILL.md) | Contact checks, nine action guides and an offline frame viewer |
 | An interaction stalls or rejoining grows memory | [Performance](skills/game-performance/SKILL.md) | A matched experiment, frame interval summary and a silent browser audio control |
 | A reward disappears or pays twice | [Save integrity](skills/game-save-check/SKILL.md) | A local two-device experiment with 21 replay cases and an intentional fault |
+| A green run missed a check or a failure vanished on rerun | [Test triage](skills/game-test-triage/SKILL.md) | A controlled comparison and an optional Playwright report checker |
 | A fix keeps coming up, in any project | [Improve workflows](skills/improve-workflows/SKILL.md) | A way to choose between a test, a template, an existing skill or a new one |
 
 ## Install
@@ -92,15 +93,24 @@ echo "$work/review.html"
 
 Pin the first frame and step through the next two. The sample contains points and rectangles. Use your own local frames to judge visibility.
 
+For a test run that looks green, try the [report checker](skills/game-test-triage/references/playwright.md). One intended test passed. The other was skipped, so this example exits with status 1.
+
+```sh
+cd skills/game-test-triage
+node scripts/check-run.mjs examples/intended.json examples/report.json
+```
+
 For a save upgrade, [try a second purchase after syncing](skills/game-save-check/references/upgrade.md). The example shows how two devices can display the right balance but still let a player spend it twice.
 
 ## Make the method stick
 
-A short rule for a project guide or personal agent instructions is often enough.
+[Copy the standing prompt](skills/improve-workflows/references/agent-instructions.md) into your agent’s persistent instructions for work across projects, or add it to a project guide such as `AGENTS.md` or `CLAUDE.md` for one repository. Keep the existing rules. The prompt works by itself. Installing a skill makes it available but leaves those instructions unchanged.
 
-> For substantial work, find existing checks first. Try the normal path and inspect what the recipient gets. After a fix, replay both the miss and a case that already worked. Keep recurring lessons in the smallest useful test, template or skill. Test transfer on a second example. Keep private details local and respect approval boundaries.
+For an agent with limited space, use this shorter version.
 
-See the [trial card](skills/improve-workflows/references/trial.md) for a document example and a game example. Installing a skill makes it available. A project rule tells agents when to reach for it.
+> Look for repeated friction and misleading successes as you work. Use existing checks first. Try the ordinary path and inspect what the recipient gets. Replay a miss alongside a working case. Keep the lesson in the smallest useful test, script, template, guide or skill. Try another example and let a fresh agent use the method without hints. Keep private details local, follow review and release rules, and verify any authorized delivery. Skip extra process for one-offs.
+
+Try it on a recurring task without naming a skill. Ask for the usual deliverable and check whether the agent catches the old miss, leaves a reusable improvement and handles a one-off without extra steps. See the [trial card](skills/improve-workflows/references/trial.md) for a document example and a game example.
 
 ## Scope and contributing
 

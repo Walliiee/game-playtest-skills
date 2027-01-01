@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "suites": [{
+    "title": "lift.spec.ts", "specs": [],
+    "suites": [{
+      "title": "pier",
+      "specs": [
+        {
+          "file": "lift.spec.ts", "title": "lift arrives",
+          "tests": [{
+            "projectName": "desktop", "expectedStatus": "passed", "status": "expected",
+            "results": [{ "retry": 0, "status": "passed" }]
+          }]
+        },
+        {
+          "file": "lift.spec.ts", "title": "bell rings",
+          "tests": [{
+            "projectName": "desktop", "expectedStatus": "skipped", "status": "skipped",
+            "results": [{ "retry": 0, "status": "skipped" }]
+          }]
+        }
+      ]
+    }]
+  }]
+}

@@ -7,6 +7,8 @@ description: "Improve a repeatable workflow in any project through hands-on tria
 
 Start with the recipient. Name one thing they must be able to do and how you can tell. Keep the requested deliverable first. This procedure grants no additional access, publication, deployment or installation permissions.
 
+To carry this habit into other agents, offer the [copy-ready standing instructions](references/agent-instructions.md). They work on their own. Keep the recipient’s existing rules in place.
+
 ## Run one useful experiment
 
 1. **Look for existing help.** Read project instructions, tests and the closest skill or template. If several tasks are candidates, use recent failures, corrections and time spent to identify the best one. Prefer repeated, consequential misses that can be replayed.
