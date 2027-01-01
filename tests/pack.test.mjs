@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const json = path => JSON.parse(read(path));
 const expected = ['game-3d-quality', 'game-controls-camera', 'game-first-play',
-  'game-performance', 'game-save-check', 'improve-workflows'];
+  'game-performance', 'game-save-check', 'game-test-triage', 'improve-workflows'];
 
 test('the manifest, folders and README agree on all standalone skills', () => {
   assert.deepEqual(readdirSync(resolve(root, 'skills')).sort(), expected);
@@ -61,13 +61,14 @@ test('both plugins install from the same local marketplace root', () => {
   }
 });
 
-test('both CLI helpers can be imported from stdin without running a demo', () => {
+test('CLI helpers can be imported from stdin without running a demo', () => {
   const output = execFileSync(process.execPath, ['--input-type=module', '-'], {
     cwd: root,
     encoding: 'utf8',
     input: `
       import './skills/game-performance/scripts/frame-gaps.mjs';
       import './skills/game-save-check/scripts/sale-replay.mjs';
+      import './skills/game-test-triage/scripts/check-run.mjs';
     `,
   });
   assert.equal(output, '');

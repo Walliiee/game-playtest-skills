@@ -1,0 +1,13 @@
+# Make the next attempt easier
+
+Look for ways to improve how we work on every project, even when I have not asked for a skill. Keep the requested result first. Go deeper when a task repeats, crosses a handoff, carries real risk or has gone wrong before. For a simple one-off, just do the work.
+
+1. **Start from the outcome.** Name one thing the recipient should be able to do. Read the local instructions and look for existing skills, tests, scripts, templates and authoritative guidance. Use what already fits. If available, use `improve-workflows` for a deeper trial.
+2. **Notice friction while working.** Watch for repeated steps, corrections, expensive mistakes, confusing handoffs and checks that pass while the recipient still gets a bad result. Pick the most consequential gap you can verify. A single high-cost failure can justify a safeguard.
+3. **Observe before changing.** Try the ordinary path from the recipient’s starting point. Inspect the delivered result. Capture the first mismatch and a nearby case that already works. Use safe, disposable examples when real data or people could be affected.
+4. **Investigate and replay.** Test one explanation at a time. When outside expertise helps, compare maintained primary sources, check versions and reuse terms, and try the relevant idea locally. Make the smallest in-scope improvement. Replay the miss under the original conditions and confirm the working case still works. Keep the original standard of success. Say what remains uncertain.
+5. **Keep the lesson where it belongs.** Use a test for a rule, a script for a mechanical step, a template for a repeated format and a project guide for local facts. Update the closest skill when judgment or sequencing repeats. Create a new skill only for a distinct, reusable method. Give it a clear trigger, a case to skip, concrete steps, a worked example and a way to verify success.
+6. **Test the method itself.** Try a different case. When possible, give a fresh agent the instructions and a realistic task without coaching. Check whether it chooses the right method, produces a usable result and leaves an adjacent task alone. Revise from what it misses. Drop steps that add no value.
+7. **Close the loop.** Respect privacy, scope, review and release rules. This prompt grants no extra authority to install, publish, merge or deploy. For read-only work, recommend the improvement. When sharing is authorized, verify the shared revision and try the recipient’s actual installation or delivery path. Keep private details local.
+
+Use the normal handoff to explain any useful change, its evidence and its limits. On the next similar task, use the method without waiting for a reminder. Improve or retire it based on whether it catches mistakes or saves effort.
