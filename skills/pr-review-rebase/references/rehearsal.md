@@ -33,19 +33,21 @@ On a conflict, inspect `git status`, `git rebase --show-current-patch`, both ori
 
 Use `git range-diff "$boundary..$old" "$target..$candidate"` for the series. It normally omits merges. Review `git log --merges` as well. If the candidate is a merge, inspect its actual parents and result directly. Compare the entire tree against the original branch combined with the new destination, independently of the replay.
 
-The optional [comparison script](../scripts/compare-replay.mjs) uses Node.js 20+ and Git with `merge-tree --write-tree --merge-base` (tested with Git 2.52). In the scratch repository set `skill` to this installed skill's absolute directory. Pass four full lowercase commit IDs.
+The optional [comparison script](../scripts/compare-replay.mjs) uses Node.js 20+ and Git with `--attr-source` and `merge-tree --write-tree --merge-base` (tested with Git 2.52). In the scratch repository set `skill` to this installed skill's absolute directory. Pass four full lowercase commit IDs.
 
 ```sh
 node "$skill/scripts/compare-replay.mjs" "$boundary" "$old" "$target" "$candidate"
 ```
 
-Only for an independently verified squashed parent, insert `--squashed-parent` before the four IDs. This explicitly assumes parent inclusion. The helper cannot verify that assumption. It writes Git objects in the clone, leaves the worktree and refs alone and has no publishing step. It examines committed content only. Keep its file list private.
+Only for an independently verified squashed parent, insert `--squashed-parent` before the four IDs. This explicitly assumes parent inclusion. The helper cannot verify that assumption. It reads tracked merge attributes from the destination. Check local overrides and merge drivers separately. It writes Git objects in the clone, leaves the worktree and refs alone and has no publishing step. It examines committed content only. Keep its file list private.
 
 | Exit | What to do |
 | --- | --- |
 | 0 | Trees match under the chosen inputs. Review the behaviour, old findings and test coverage. |
-| 1 | Inspect the listed paths and `git diff <reference-tree> <candidate> --`. A deliberate fix can also explain a difference. |
+| 1 | Inspect the listed paths and `git diff --no-relative --no-ext-diff --no-textconv --ignore-submodules=none <reference-tree> <candidate> --`. A deliberate fix can also explain a difference. |
 | 2 | Inconclusive. Check inputs, ancestry, tool versions or reference conflicts. Compare the originals, intended resolutions and tests manually. |
+
+For strictly read-only work, skip the script. On disjoint, ordinary file changes, compare path, mode and blob IDs with `git ls-tree -r` at each commit. Check that the candidate contains both sets of edits and nothing else. For overlaps, renames or uncertain merge rules, report the missing integration proof.
 
 For a fictional example, a course adds a bronze badge. A merge upgrades the badge to silver while adding a bridge. A later linear rebase keeps the bridge but awards bronze. The file names and change counts still match. The whole-tree comparison isolates the badge. Restoring silver fixes the mismatch. Verify the reward after a restart as well.
 

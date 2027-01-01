@@ -16,7 +16,8 @@ function git(args, allowConflict = false) {
     throw new Error('Reference merge conflicted. Inspect both sides manually. No automatic comparison.');
   }
   if (result.status !== 0) throw new Error(result.stderr.trim() || 'Cannot verify ' + args[0]);
-  return result.stdout.trimEnd();
+  // A filename may end in spaces. Strip just the record terminator.
+  return result.stdout.replace(/\n$/, '');
 }
 
 export function compare(args) {
@@ -40,11 +41,12 @@ export function compare(args) {
 
   const commits = git(['rev-list', '--merges', boundary + '..' + original]);
   const merges = commits ? commits.split('\n') : [];
-  const reference = git(['merge-tree', '--write-tree', '--no-messages', '--merge-base=' + boundary, target, original], true);
+  // Never let a candidate's own .gitattributes change the reference integration.
+  const reference = git(['--attr-source=' + target, 'merge-tree', '--write-tree', '--no-messages', '--merge-base=' + boundary, target, original], true);
   if (!oid.test(reference)) throw new Error('No single reference tree.');
   const actual = git(['rev-parse', candidate + '^{tree}']);
   const match = actual === reference;
-  const paths = match ? '' : git(['diff', '--no-ext-diff', '--no-textconv', '--no-renames',
+  const paths = match ? '' : git(['diff', '--no-relative', '--no-ext-diff', '--no-textconv', '--no-renames',
     '--ignore-submodules=none', '--name-status', reference, actual, '--']);
   return { boundary, original, target, candidate, squashedParentAssumed: squash, merges, reference, actual, match, paths };
 }

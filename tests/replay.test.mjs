@@ -125,3 +125,29 @@ test('a linked installation still rejects missing arguments', t => {
   assert.equal(result.status, 2);
   assert.match(result.stderr, /usage/i);
 });
+
+test('report paths outside the current folder and preserve trailing spaces', { skip: process.platform === 'win32' }, t => {
+  const { git, base, commit, compare, options } = history(t);
+  const original = commit('badge ', 'silver');
+  git('switch', '-q', 'main');
+  const target = commit('weather', 'rain');
+  git('config', 'diff.relative', 'true');
+  options.cwd = join(options.cwd, 'examples');
+  mkdirSync(options.cwd);
+  const result = compare(1, base, original, target, target);
+  assert.equal(result.paths, 'D\tbadge ');
+});
+
+test('attributes from the checked-out candidate cannot hide a conflict on the destination', t => {
+  const { git, head, commit, compare, base } = history(t);
+  commit('.gitattributes', 'badge merge=union');
+  const original = commit('badge', 'silver');
+  git('switch', '-q', 'main');
+  const target = commit('badge', 'gold');
+  git('rebase', '-q', 'main', 'feature');
+  const candidate = head();
+  assert.equal(git('show', 'HEAD:badge'), 'gold\nsilver');
+  assert.match(compare(2, base, original, target, candidate), /conflict/i);
+  git('switch', '-q', 'main');
+  assert.match(compare(2, base, original, target, candidate), /conflict/i);
+});

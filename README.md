@@ -95,7 +95,7 @@ echo "$work/review.html"
 
 Pin the first frame and step through the next two. The sample contains points and rectangles. Use your own local frames to judge visibility.
 
-To [rehearse a branch update](skills/pr-review-rebase/references/rehearsal.md), use a trusted disposable Git clone. The optional helper and its tests use Git with `merge-tree --write-tree --merge-base` support (tested with Git 2.52).
+To [rehearse a branch update](skills/pr-review-rebase/references/rehearsal.md), use a trusted disposable Git clone. The optional helper and its tests use Git with `--attr-source` and `merge-tree --write-tree --merge-base` support (tested with Git 2.52).
 
 For a feature with an optional panel, [trace the startup route](skills/game-architecture/references/startup.md). For a learning game, [compare a familiar drawing with a new example after reopening](skills/game-first-play/references/returning-words.md).
 
