@@ -1,0 +1,7 @@
+{
+  "start.html": { "file": "assets/start.js", "isEntry": true, "imports": ["hud"], "dynamicImports": ["shop", "workshop"] },
+  "hud": { "file": "assets/hud.js", "css": ["assets/hud.css"] },
+  "shop": { "file": "assets/shop.js", "imports": ["offers"] },
+  "workshop": { "file": "assets/workshop.js", "imports": ["offers"] },
+  "offers": { "file": "assets/offers.js", "css": ["assets/offers.css"] }
+}

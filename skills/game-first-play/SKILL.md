@@ -1,6 +1,6 @@
 ---
 name: "game-first-play"
-description: "Playtest the first few minutes of a game, an unfamiliar activity or a tutorial. Use to check whether players can proceed without reading or sound, follow picture and speech cues, recover from wrong turns, claim rewards and return after a break. Also use to plan voluntary caregiver and child observations."
+description: "Playtest the first few minutes of a game, an unfamiliar activity, a tutorial or a word returning in a later session. Use to check whether players can proceed without reading or sound, follow picture and speech cues, recover from wrong turns, claim rewards and return after a break. Also use to plan voluntary caregiver and child observations."
 ---
 
 # First play
@@ -33,6 +33,8 @@ Watch approach, contact, visible result and reward. Record when a prompt or anot
 ### 3. Leave and return
 
 Pause midway, leave, reload and continue. Compare the next expected step, count and owner. Distinguish noticing a reward, logging it, keeping it and spending it. Try leaving a choice open too. Complete the loop, check the right player received the result and retry once to rule out accidental duplicates. Record intended resets and mark network simulations explicitly.
+
+For a word that returns later, [compare teaching, reopening and picture identity](references/returning-words.md). A new speaker or a longer delay can still leave the player looking at the same drawing.
 
 ## Decide and replay
 
