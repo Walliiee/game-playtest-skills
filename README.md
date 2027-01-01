@@ -1,6 +1,6 @@
 # Game Playtest Skills
 
-Seven agent skills for finding the gap between what a game records and what a player experiences.
+Eight agent skills for finding the gap between what a game records and what a player experiences.
 
 Suppose a ladder test passes. The player starts in the water and ends on the pier. But the visible character stays near the water until the last frame, then jumps onto the deck. A better check follows the head and the controller during the climb. That's the kind of investigation these skills teach.
 
@@ -10,7 +10,8 @@ The guides work with any engine. Each folder is self-contained. Optional tools u
 
 | When you notice this | Start with | What you get |
 | --- | --- | --- |
-| Someone gets stuck in the first few minutes | [First play](skills/game-first-play/SKILL.md) | A silent, no-reading pass, recovery checks and a voluntary child observation guide |
+| You need to place a new action or verify what loads at startup | [Game architecture](skills/game-architecture/SKILL.md) | A map of state ownership, dependencies and an optional Vite manifest check |
+| Someone gets stuck or a word returns later | [First play](skills/game-first-play/SKILL.md) | A silent, no-reading pass, recovery checks, learning across sessions and voluntary observation guidance |
 | A menu steals a click, movement sticks or the camera drifts | [Controls and camera](skills/game-controls-camera/SKILL.md) | A replay that separates input ownership, focus, camera behaviour and framing |
 | A tool floats, a foot slides or a character jumps | [3D quality](skills/game-3d-quality/SKILL.md) | Contact checks, nine action guides and an offline frame viewer |
 | An interaction stalls or rejoining grows memory | [Performance](skills/game-performance/SKILL.md) | A matched experiment, frame interval summary and a silent browser audio control |
@@ -92,6 +93,8 @@ echo "$work/review.html"
 ```
 
 Pin the first frame and step through the next two. The sample contains points and rectangles. Use your own local frames to judge visibility.
+
+For a feature with an optional panel, [trace the startup route](skills/game-architecture/references/startup.md). For a learning game, [compare a familiar drawing with a new example after reopening](skills/game-first-play/references/returning-words.md).
 
 For a test run that looks green, try the [report checker](skills/game-test-triage/references/playwright.md). One intended test passed. The other was skipped, so this example exits with status 1.
 
