@@ -29,7 +29,7 @@ When the starting balance comes from an older save, use the [two-checkpoint shop
 
 In a disposable store, export before and after a reward. Keep a normal import as a control. Lose the primary after startup. Try both exports at capacity, then shrink storage on retry. Another tab can earn exactly the imported balance. Check which copy existed before replacement.
 
-Cross acceptance and refusal with a readable or lost reply. Stop on either side of backup cleanup. Refuse cleanup and repeat the import. Try both recovery choices. Separately lose the replacement record. Reopen, check the spendable balance and try claiming again. The chosen journey should pay exactly once.
+For both acceptance and refusal, lose the reply. Separately make only the receipt temporarily unreadable. Stop before and after backup cleanup. Refuse cleanup and repeat the import. Try both recovery choices and a separate loss of the replacement record. Restore access, recover, reopen and try claiming again. Rollback must preserve the device’s claim status and spendable balance together. Acceptance must restore the export’s pair. Check for both lost and duplicate payments.
 
 ## Calibrate the check
 
