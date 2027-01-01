@@ -15,7 +15,7 @@ Expect one PASS, one SKIPPED and exit 1. In a disposable copy of the report, cha
 
    ```sh
    work=$(mktemp -d) || exit 1
-   PLAYWRIGHT_JSON_OUTPUT_NAME="$work/result.json" ./node_modules/.bin/playwright test tests/lift.spec.ts --reporter=list,json
+   PLAYWRIGHT_JSON_OUTPUT_FILE="$work/result.json" ./node_modules/.bin/playwright test tests/lift.spec.ts --reporter=list,json
    ```
 
    Substitute the real path. Check the runner exit status separately. Preserve required reporters and the original run conditions. Avoid redirecting banners into JSON. Reports can include sensitive content.
@@ -24,7 +24,7 @@ Expect one PASS, one SKIPPED and exit 1. In a disposable copy of the report, cha
 ## Interpret the result
 
 - **0** means each intended identity matched once with a single first-attempt expected pass and no report-level errors. Unrelated failures can still fail the run. This checks only the requested titles. It cannot verify the revision, the assertion reached, the whole suite or game quality.
-- **1** means a gap or report-level error. MISSING can mean the wrong filter, file, project, group, title or shard. NO ATTEMPT includes list-only reports. AMBIGUOUS includes repeated matches. Review skips, retries, unexpected results and expected failures individually. Inspect the original attempts before rerunning.
+- **1** means a gap or report-level error. MISSING can mean the wrong filter, file, project, group, title or shard. NO ATTEMPT includes list-only reports. AMBIGUOUS includes repeated matches. Review interruptions, skips, retries, unexpected results and expected failures individually. Inspect the original attempts before rerunning.
 - **2** means usage or input error. Check both JSON files and duplicate requests. The helper reads the fields it needs from the [sample report](../examples/report.json) shape. It is not a full schema validator.
 
 The helper prints intended identities and attempt statuses. Keep output local. It was exercised with Playwright 1.65.1. Check your version's JSON fields when adapting it. See [test CLI](https://playwright.dev/docs/test-cli), [actionability](https://playwright.dev/docs/actionability) and [clock order](https://playwright.dev/docs/clock). A clickable control can still start asynchronous game work. Install a simulated clock before other clock calls.

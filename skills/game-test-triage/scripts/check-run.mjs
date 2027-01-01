@@ -53,6 +53,7 @@ export function checkRun(intended, report) {
       const { results, expectedStatus, status } = matches[0];
       if (!results.length) outcome = 'NO ATTEMPT';
       else if (results.length !== 1 || results[0].retry !== 0 || status === 'flaky') outcome = 'RETRIED';
+      else if (results[0].status === 'interrupted') outcome = 'INTERRUPTED';
       else if (results[0].status === 'skipped' || status === 'skipped') outcome = 'SKIPPED';
       else if (expectedStatus !== 'passed') outcome = 'OTHER EXPECTATION';
       else if (results[0].status === 'passed' && status === 'expected') outcome = 'PASS';

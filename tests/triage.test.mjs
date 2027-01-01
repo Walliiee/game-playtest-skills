@@ -69,7 +69,8 @@ test('collection, non-passes, retries and expected failures never become first-a
     [{ results: [{ retry: 1, status: 'passed' }] }, 'RETRIED'],
     [{ expectedStatus: 'failed', results: [{ retry: 0, status: 'failed' }] }, 'OTHER EXPECTATION'],
     [{ expectedStatus: 'failed', status: 'unexpected' }, 'OTHER EXPECTATION'],
-    ...['failed', 'timedOut', 'interrupted'].map(status => [
+    [{ status: 'skipped', results: [{ retry: 0, status: 'interrupted' }] }, 'INTERRUPTED'],
+    ...['failed', 'timedOut'].map(status => [
       { status: 'unexpected', results: [{ retry: 0, status }] }, 'NOT PASSED']),
   ];
   for (const [changes, outcome] of cases) {
