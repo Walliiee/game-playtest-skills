@@ -30,12 +30,14 @@ To carry this habit into other agents, offer the [copy-ready standing instructio
 | A preference or fact confined to one context | A local rule or project guide |
 | A detail unique to one task | Nothing extra |
 
-If the user asks for an idea board, rank a few candidates by recurrence, impact, evidence and cost to verify. Include the next trial and what would make you abandon each candidate. There is no target number of skills.
+Before adding a step, identify what it replaces. If a test owns the procedure, link to it and keep the judgment and safety limits. Replay the miss and a control without the redundant directions before deleting them. Keep both checks if they catch different failures.
+
+For an idea board, rank by recurrence, impact, evidence and cost to verify. Include a trial and a reason to drop each candidate.
 
 ## Finish
 
-Keep the durable lesson near its owner. Give reusable material neutral examples and enough instructions to run without the original project. For a skill, verify the trigger with one fitting request and one adjacent request it should leave alone. Check an actual installation in an isolated profile before recommending distribution.
+Try a fitting request and a nearby one the skill should skip. Use neutral examples and an isolated installation that works without the original project.
 
-Record the outcome and limits in the normal handoff. Follow the existing review and release rules. When sharing is authorized, verify the intended remote revision and distinguish a proposal, a merge and an installed update. Do not copy private instructions, captures, profiles or details into a public library.
+Report evidence and limits in the normal handoff. Follow review and release rules. When sharing is authorized, verify what was proposed, merged and installed. Keep private details and captures local.
 
-Use the [trial card and examples](references/trial.md) when a short record will help someone repeat the work. On the next similar task, check whether the improved method caught a miss or saved effort without a reminder.
+Use the [trial card and examples](references/trial.md) only if they help someone repeat the work. On reuse, simplify or retire anything that neither caught a mistake nor saved effort.

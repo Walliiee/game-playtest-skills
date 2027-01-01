@@ -27,9 +27,9 @@ When the starting balance comes from an older save, use the [two-checkpoint shop
 
 ## Interrupt a replacement
 
-Export an early state, claim a reward and try loading the earlier export. In an isolated fixture, cross a refused or committed final write with a readable or temporarily unreadable receipt. Keep other storage available. If a backup can be the last copy, simulate a missing primary after startup and before import. Restore access, recover, reopen and try the reward again. A rollback should keep both the claim and the reward. A successful replacement should restore the earlier state consistently.
+In a disposable store, export before and after a reward. Keep a normal import as a control. Lose the primary after startup. Try both exports at capacity, then shrink storage on retry. Another tab can earn exactly the imported balance. Check which copy existed before replacement.
 
-Also capture the instant after acceptance but before old backup cleanup. Reopen from that snapshot and try a later loss of the replacement record. Compare a stop after cleanup and a normal import. An old balance paired with a fresh claim can pay twice.
+For both acceptance and refusal, lose the reply. Separately make only the receipt temporarily unreadable. Stop before and after backup cleanup. Refuse cleanup and repeat the import. Try both recovery choices and a separate loss of the replacement record. Restore access, recover, reopen and try claiming again. Rollback must preserve the device’s claim status and spendable balance together. Acceptance must restore the export’s pair. Check for both lost and duplicate payments.
 
 ## Calibrate the check
 

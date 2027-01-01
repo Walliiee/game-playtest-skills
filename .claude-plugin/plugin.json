@@ -1,6 +1,6 @@
 {
   "name": "game-playtest-skills",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Review pull requests, rebases, architecture, first play, controls, 3D motion, performance, saves and test failures. Turn observed failures into repeatable checks.",
   "author": { "name": "Walliiee" },
   "license": "MIT"
