@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const json = path => JSON.parse(read(path));
 const expected = ['game-3d-quality', 'game-architecture', 'game-controls-camera', 'game-first-play',
-  'game-performance', 'game-save-check', 'game-test-triage', 'improve-workflows'];
+  'game-performance', 'game-save-check', 'game-test-triage', 'improve-workflows', 'pr-review-rebase'];
 
 test('the manifest, folders and README agree on all standalone skills', () => {
   assert.deepEqual(readdirSync(resolve(root, 'skills')).sort(), expected);
@@ -69,6 +69,7 @@ test('CLI helpers can be imported from stdin without running a demo', () => {
       import './skills/game-performance/scripts/frame-gaps.mjs';
       import './skills/game-architecture/scripts/trace-startup.mjs';
       import './skills/game-save-check/scripts/sale-replay.mjs';
+      import './skills/pr-review-rebase/scripts/compare-replay.mjs';
       import './skills/game-test-triage/scripts/check-run.mjs';
     `,
   });

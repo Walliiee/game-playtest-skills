@@ -1,6 +1,6 @@
 # Game Playtest Skills
 
-Eight agent skills for finding the gap between what a game records and what a player experiences.
+Nine agent skills for testing player experiences, reviewing changes and improving repeated work.
 
 Suppose a ladder test passes. The player starts in the water and ends on the pier. But the visible character stays near the water until the last frame, then jumps onto the deck. A better check follows the head and the controller during the climb. That's the kind of investigation these skills teach.
 
@@ -17,6 +17,7 @@ The guides work with any engine. Each folder is self-contained. Optional tools u
 | An interaction stalls or rejoining grows memory | [Performance](skills/game-performance/SKILL.md) | A matched experiment, frame interval summary and a silent browser audio control |
 | A reward disappears or pays twice | [Save integrity](skills/game-save-check/SKILL.md) | A local two-device experiment with 21 replay cases and an intentional fault |
 | A green run missed a check or a failure vanished on rerun | [Test triage](skills/game-test-triage/SKILL.md) | A controlled comparison and an optional Playwright report checker |
+| A pull request needs review, its base moved or its history changed | [PR review and rebase](skills/pr-review-rebase/SKILL.md) | A check for lost changes, stale evidence and interactions between patches |
 | A fix keeps coming up, in any project | [Improve workflows](skills/improve-workflows/SKILL.md) | A way to choose between a test, a template, an existing skill or a new one |
 
 ## Install
@@ -73,7 +74,7 @@ Start a fresh session. Ask the agent which skill it would use and what would cou
 
 ## Try it without a game
 
-From a local copy of this repository, use Node.js 20 or newer. These examples use synthetic data and require no dependency installation.
+From a local copy of this repository, use Node.js 20 or newer. The examples use synthetic data. The full test suite also needs Git 2.52 or a compatible version.
 
 ```sh
 node --test tests/*.test.mjs
@@ -93,6 +94,8 @@ echo "$work/review.html"
 ```
 
 Pin the first frame and step through the next two. The sample contains points and rectangles. Use your own local frames to judge visibility.
+
+To [rehearse a branch update](skills/pr-review-rebase/references/rehearsal.md), use a trusted disposable Git clone. The optional helper and its tests use Git with `merge-tree --write-tree --merge-base` support (tested with Git 2.52).
 
 For a feature with an optional panel, [trace the startup route](skills/game-architecture/references/startup.md). For a learning game, [compare a familiar drawing with a new example after reopening](skills/game-first-play/references/returning-words.md).
 
