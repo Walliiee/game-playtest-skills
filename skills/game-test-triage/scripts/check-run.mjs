@@ -21,7 +21,7 @@ export function checkRun(intended, report) {
     wanted.set(id, []);
   }
 
-  function visit(suite, groups) {
+  function visit(suite, groups, file) {
     if (!Array.isArray(suite?.specs) || (suite.suites !== undefined && !Array.isArray(suite.suites))) {
       throw new Error('Invalid suite.');
     }
@@ -33,16 +33,20 @@ export function checkRun(intended, report) {
             || !test.results.every(r => statuses.has(r?.status) && Number.isInteger(r.retry) && r.retry >= 0)) {
           throw new Error('Invalid test or attempt.');
         }
-        wanted.get(key(spec.file, test.projectName, [...groups, spec.title]))?.push(test);
+        // A shared declaration helper can give unrelated entry files the same spec.file.
+        wanted.get(key(file, test.projectName, [...groups, spec.title]))?.push(test);
       }
     }
     for (const child of suite.suites ?? []) {
       if (typeof child?.title !== 'string') throw new Error('Invalid group title.');
       // Anonymous describe blocks are in the report but absent from Playwright's title path.
-      visit(child, child.title === '' ? groups : [...groups, child.title]);
+      visit(child, child.title === '' ? groups : [...groups, child.title], file);
     }
   }
-  for (const suite of report.suites) visit(suite, []);
+  for (const suite of report.suites) {
+    if (!text(suite?.file)) throw new Error('Missing collected file.');
+    visit(suite, [], suite.file);
+  }
 
   const rows = [];
   for (const [id, matches] of wanted) {

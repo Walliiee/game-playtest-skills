@@ -1,7 +1,7 @@
 {
   "errors": [],
   "suites": [{
-    "title": "lift.spec.ts", "specs": [],
+    "title": "lift.spec.ts", "file": "lift.spec.ts", "specs": [],
     "suites": [{
       "title": "pier",
       "specs": [

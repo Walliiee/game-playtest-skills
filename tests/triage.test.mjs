@@ -51,7 +51,7 @@ test('an unnamed project and ungrouped title match without a synthetic prefix', 
 
 test('anonymous describe blocks disappear from the title path, preserving named groups', () => {
   const anonymous = { title: '', specs: [], suites: [group] };
-  const file = { title: 'lift.spec.ts', specs: [], suites: [anonymous] };
+  const file = { title: 'lift.spec.ts', file: 'lift.spec.ts', specs: [], suites: [anonymous] };
   const nested = { errors: [], suites: [file] };
   assert.equal(checkRun([intended[0]], nested).ok, true);
   anonymous.suites = [{ ...group, title: '' }];
@@ -60,6 +60,23 @@ test('anonymous describe blocks disappear from the title path, preserving named 
   assert.equal(checkRun([intended[0]], nested).ok, false);
   anonymous.title = null;
   assert.throws(() => checkRun(flat, nested), /group title/);
+});
+
+test('a shared declaration cannot satisfy a different entry file', () => {
+  const withFile = file => ({ ...intended[0], file });
+  const north = structuredClone(report.suites[0]);
+  north.file = north.title = 'north.spec.ts';
+  north.suites[0].specs[0].file = 'register.ts';
+  const south = { ...north, title: 'south.spec.ts', file: 'south.spec.ts' };
+  const expected = [withFile('north.spec.ts')];
+  const both = { errors: [], suites: [north, south] };
+  assert.equal(checkRun(expected, both).ok, true);
+  const onlySouth = { errors: [], suites: [south] };
+  assert.equal(checkRun(expected, onlySouth).rows[0].outcome, 'MISSING');
+  assert.equal(checkRun([withFile('register.ts')], onlySouth).ok, false);
+  assert.equal(checkRun([withFile('south.spec.ts')], onlySouth).ok, true);
+  delete north.file;
+  assert.throws(() => checkRun(expected, both), /collected file/);
 });
 
 test('collection, non-passes, retries and expected failures never become first-attempt passes', () => {

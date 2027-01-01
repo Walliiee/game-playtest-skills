@@ -10,7 +10,7 @@ Expect one PASS, one SKIPPED and exit 1. In a disposable copy of the report, cha
 
 ## Use a real report
 
-1. Write down the revision, local edits, runner, intended assertion and command. Make your own [list of intended tests](../examples/intended.json) from source before the run. Use the exact reported file relative to the test directory, the project name (empty string for the unnamed project) and an array of enclosing group titles followed by the test title. Exclude the file suite and anonymous groups with an empty title. Do not generate the list from the results.
+1. Write down the revision, local edits, runner, intended assertion and command. Make your own [list of intended tests](../examples/intended.json) from source before the run. For `file`, use the collected entry file from the top-level suite, relative to the test directory. A shared module can declare the same test for two different files, so the declaration path in `spec.file` can be misleading. Include the project name (empty string for the unnamed project) and an array of enclosing group titles followed by the test title. Exclude the file suite and anonymous groups with an empty title. Do not generate the list from the results.
 2. Use the project's existing runner, filters and configuration. If supported, collect with `--list`, then run **without** that flag. To save JSON locally, use the [JSON reporter](https://playwright.dev/docs/test-reporters#json-reporter). For example, in a trusted project on a POSIX shell, use a fresh private directory and the locally installed runner.
 
    ```sh
