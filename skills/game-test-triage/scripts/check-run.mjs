@@ -36,7 +36,11 @@ export function checkRun(intended, report) {
         wanted.get(key(spec.file, test.projectName, [...groups, spec.title]))?.push(test);
       }
     }
-    for (const child of suite.suites ?? []) visit(child, [...groups, child.title]);
+    for (const child of suite.suites ?? []) {
+      if (typeof child?.title !== 'string') throw new Error('Invalid group title.');
+      // Anonymous describe blocks are in the report but absent from Playwright's title path.
+      visit(child, child.title === '' ? groups : [...groups, child.title]);
+    }
   }
   for (const suite of report.suites) visit(suite, []);
 

@@ -49,6 +49,19 @@ test('an unnamed project and ungrouped title match without a synthetic prefix', 
   assert.equal(checkRun([{ ...intended[0], projectName: '', titlePath: ['lift arrives'] }], copy).ok, true);
 });
 
+test('anonymous describe blocks disappear from the title path, preserving named groups', () => {
+  const anonymous = { title: '', specs: [], suites: [group] };
+  const file = { title: 'lift.spec.ts', specs: [], suites: [anonymous] };
+  const nested = { errors: [], suites: [file] };
+  assert.equal(checkRun([intended[0]], nested).ok, true);
+  anonymous.suites = [{ ...group, title: '' }];
+  const flat = [{ ...intended[0], titlePath: ['lift arrives'] }];
+  assert.equal(checkRun(flat, nested).ok, true);
+  assert.equal(checkRun([intended[0]], nested).ok, false);
+  anonymous.title = null;
+  assert.throws(() => checkRun(flat, nested), /group title/);
+});
+
 test('collection, non-passes, retries and expected failures never become first-attempt passes', () => {
   const cases = [
     [{ results: [], status: 'skipped' }, 'NO ATTEMPT'],
