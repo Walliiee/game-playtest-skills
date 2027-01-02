@@ -18,16 +18,22 @@ Pick a promise a player can verify. If two devices sell the same final shell at 
 - Run one legitimate sale first. Then try two sales with enough stock, two different owners, and two attempts on one last item. Submit both intents before synchronising either one. Reverse the first writer. Use distinct transaction IDs for separate actions.
 - For each order, deliver normally, drop the first request before it arrives, then lose only the response after acceptance. Verify whether the service actually applied the first write. Have the other device act before retrying the original transaction with the same ID.
 - Compare the service, both local stores and a fresh reader. Check each owner, stock, history, available money and actual spendability against the expected values. Two clients can agree on the wrong total. Verify visible confirmations, reversals, prompts and recovery after reload too.
-- Vary one thing at a time. If the failure first occurred on visit four, reproduce the first three visits and their close and reload boundaries. Compare a clean profile with the same final balance to distinguish history from current stock. Try a different spend, purchase before reconnecting, replacement of the same kind or a partially completed save from the parent revision. Where timestamps matter, test an exact tie and a one-millisecond gap. Exercise both the old reader and writer. If receipts cannot establish order, record the ambiguity.
+- Reproduce the earlier visits and reloads. Compare a clean profile with the same final balance. Change one factor, such as a different spend or a purchase before reconnecting. Where timestamps matter, test an exact tie and a one-millisecond gap.
 - For a multiplayer claim, also exercise two independent browser contexts or processes using the real local UI and a simulated transport. Two tabs backed by one store only prove same-store behaviour.
 
-## Check a second transaction after an upgrade
+## Check an upgrade
 
-When the starting balance comes from an older save, use the [two-checkpoint shop trial](references/upgrade.md). Replace the old receipt with a new transaction, sync, reopen and spend on each device. Count the resulting items after another sync. A correct balance at the first checkpoint can hide a duplicate spend at the second.
+Find the first released writer of each field, including supported previews. Run that build and its predecessor. Compare a clean exit with an older client left open during the upgrade. Two builds together can create a state neither writes alone.
+
+Before deleting an unmarked copy, try both a lost marker and an older format that never wrote one. Compare a stale copy that restores a spent reward with the only surviving copy of a legitimate reward. If every stored key is identical, the data cannot justify an automatic choice.
+
+Use the [two-checkpoint shop trial](references/upgrade.md) to replace an older receipt, reopen and spend on each device. Count items after another sync. Agreement on the first balance can hide a duplicate spend.
 
 ## Interrupt a replacement
 
-In a disposable store, export before and after a reward. Keep a normal import as a control. Lose the primary after startup. Try both exports at capacity, then shrink storage on retry. Another tab can earn exactly the imported balance. Check which copy existed before replacement.
+In a disposable store, export before and after a reward. Keep a normal import as a control. Lose the primary after startup. Try both exports at capacity, then shrink storage on retry. Check which copy existed before replacement.
+
+With both versions open, interrupt the old writer after it records the pending transfer but before progress changes. Wait for the newer tab to receive the notification. Can it earn exactly the incoming balance? Compare a normal sync and a separate profile. Test a write before notification separately. Reopen, lose the primary between visits and reopen again.
 
 For both acceptance and refusal, lose the reply. Separately make only the receipt temporarily unreadable. Stop before and after backup cleanup. Refuse cleanup and repeat the import. Try both recovery choices and a separate loss of the replacement record. Restore access, recover, reopen and try claiming again. Rollback must preserve the device’s claim status and spendable balance together. Acceptance must restore the export’s pair. Check for both lost and duplicate payments.
 

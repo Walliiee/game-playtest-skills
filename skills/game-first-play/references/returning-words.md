@@ -1,24 +1,23 @@
 # What changed when the word came back?
 
-Use when a tutorial or learning game claims that a player remembers something later. A successful scripted run shows what the game records. A human observation describes one willing player's attempt. Keep the two separate.
+Use when a tutorial or learning game claims that a player remembers something later. A scripted run shows what the game displays and records. A human observation describes one willing player’s attempt.
 
-## Verify the record on a disposable profile
+## Follow one word on disposable profiles
 
-1. **Start at teaching.** Note the intended concept, picture actually visible and cue that played. Check what the learning record names at that instant. An empty identifier can make a familiar picture look new later. Recording a shared shop icon instead of the current illustration can cause the opposite error.
-2. **Leave and return.** Close and reopen through the regular entry. Check the right player's saved state. Record actual elapsed time and simulated time separately. Moving a clock forward while staying on the same screen does not demonstrate a later session. Check just before and when the question becomes due. Check whether replaying a model resets that wait.
-3. **Compare pictures.** Give two disposable players comparable histories, change one factor at a time and use an untouched player as an isolation check. Match the prompt, speaker and delay for the picture comparison. When the game forces several changes, say which moved together. Compare what the player saw with the saved identities on both sides.
-4. **Separate scoring from observation.** Record the first choice, feedback, changes of mind, actual submission, clue, mistake, retry, skip and saved result as applicable. Read the game's rules. A picture that speaks when tapped might be part of answering. A successful retry after a clue can be practice. Check each outcome and any reward separately.
+1. **Look before teaching.** Note each earlier appearance of the picture, including menus and unchosen options. At teaching, compare the actual drawing with the saved ID. Selecting it may already play the line. Confirm what started before pressing replay. Time the wait from the last qualifying cue.
+2. **Leave and reopen.** Exit, close the game and use the ordinary entry. Check player, settings and saved history again. Label shortcuts, simulated time and real elapsed time. Check just before and when the question becomes due. Try a replay separately.
+3. **Capture history before the question.** Opening the choices may itself mark every picture seen. Compare the earlier history with what appears, what gets recorded on display and what survives another visit. A picture missing from the record may have been visible. A new ID alone proves little.
+4. **Compare attempts.** Match speaker, prompt and delay. Note any other changes, including different teaching lines or shuffled choices. Record first choice, feedback, replay, disabled options, changed answer and actual submission. A picture tap may just change a draft. Check the rules, saved answer and reward separately.
 
-| Later attempt after the same wait | What to verify |
+| Try the same return after… | Check |
 | --- | --- |
-| Same drawing, same speaker | The drawing remains familiar. |
-| Same drawing, different speaker | A speaker change alone leaves the drawing familiar. |
-| Genuinely different drawing never shown before | A shared word or label does not silently merge the two pictures. |
-| Unknown or incomplete history | Leave familiarity uncertain. Avoid claiming a new example. |
-| Wrong choice then supported retry | The first attempt remains distinguishable from eventual completion. |
+| The same drawing, including a change of speaker | A new voice alone leaves the drawing familiar. |
+| A different drawing of the word | Distinct images keep distinct identities. |
+| Seeing the target as another question’s alternative, or leaving without answering | The picture may be familiar without a scored answer. Check each path separately. |
+| A wrong choice and a helped retry | The success screen may match a first-try win. Compare both saved attempts. |
 
-For a fictional example, a child hears “boat” beside a watercolour. The guide asks about the same painting tomorrow. Next, another character uses a toy boat photo. The first return checks the familiar painting. The second changes both picture and speaker. Try a matched comparison before attributing a difference to either one.
+For example, show a toy boat on a shelf, then teach “boat” with a watercolour. Ask for the toy after a break. Repeat on a profile that skipped the shelf. If both answers count as “new”, report what the game tracked and which player already had the picture on screen. Leave incomplete histories uncertain.
 
 ## For a caregiver
 
-Use the [voluntary session guidance](field-guide.md#voluntary-caregiver-session). If the player wants to continue, offer the word later among plausible alternatives without marking the answer. Let them skip or ask for help. Record anonymous observations only. An unaided first choice with a new example gives more information than completing a highlighted task. A single answer cannot establish durable learning or credit the tutorial for knowledge the player may have had beforehand.
+Use the [voluntary session guidance](field-guide.md#voluntary-caregiver-session). Offer plausible alternatives without marking the answer. Let the player skip or ask for help. Record anonymous observations only. An unaided first choice with a different example gives more information than completing a highlighted task. One answer cannot establish durable learning or credit the tutorial for knowledge the player may have had beforehand.
