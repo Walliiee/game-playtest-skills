@@ -5,7 +5,7 @@ Use when a tutorial or learning game claims that a player remembers something la
 ## Follow one word on disposable profiles
 
 1. **Look before teaching.** Note each earlier appearance of the picture, including menus and unchosen options. At teaching, compare the actual drawing with the saved ID. Selecting it may already play the line. Confirm what started before pressing replay. Time the wait from the last qualifying cue.
-2. **Leave and reopen.** Exit, close the game and use the ordinary entry. Check player, settings and saved history again. Label shortcuts, simulated time and real elapsed time. Check just before and when the question becomes due. Try a replay separately.
+2. **Leave and reopen.** Exit, close the game and use the ordinary entry. Check player, settings and saved history again. Verify an untouched player’s record stays unchanged. Label shortcuts, simulated time and real elapsed time. Check just before and when the question becomes due. Try a replay separately.
 3. **Capture history before the question.** Opening the choices may itself mark every picture seen. Compare the earlier history with what appears, what gets recorded on display and what survives another visit. A picture missing from the record may have been visible. A new ID alone proves little.
 4. **Compare attempts.** Match speaker, prompt and delay. Note any other changes, including different teaching lines or shuffled choices. Record first choice, feedback, replay, disabled options, changed answer and actual submission. A picture tap may just change a draft. Check the rules, saved answer and reward separately.
 
